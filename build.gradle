@@ -45,7 +45,7 @@ tasks.register('pluginZip', Jar) {
     archiveExtension = 'zip'
     destinationDirectory = file("build/libs")
 
-    from("${project.buildDir}/zip-contents") {
+    from(layout.buildDirectory.dir("zip-contents")) {
         include("*.yaml")
         include("resources/**")
         include("contents/*")
@@ -88,7 +88,7 @@ tasks.register('pluginZip', Jar) {
                 filter(org.apache.tools.ant.filters.ReplaceTokens, tokens: tokens)
                 exclude '**/*.png'
             }
-            into "${project.buildDir}/zip-contents"
+            into layout.buildDirectory.dir("zip-contents")
         }
     }
 }
